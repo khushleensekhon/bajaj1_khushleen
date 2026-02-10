@@ -1,0 +1,290 @@
+{
+	"info": {
+		"name": "BFHL API - Chitkara University",
+		"description": "Complete API collection for testing all BFHL endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/health",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"health"
+					]
+				},
+				"description": "Health check endpoint - should return success with email"
+			},
+			"response": []
+		},
+		{
+			"name": "POST - Fibonacci",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fibonacci\": 7\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Generate Fibonacci series with 7 terms"
+			},
+			"response": []
+		},
+		{
+			"name": "POST - Prime Numbers",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"prime\": [2, 4, 7, 9, 11]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Filter prime numbers from array"
+			},
+			"response": []
+		},
+		{
+			"name": "POST - LCM",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"lcm\": [12, 18, 24]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Calculate LCM of array [12, 18, 24] = 72"
+			},
+			"response": []
+		},
+		{
+			"name": "POST - HCF",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"hcf\": [24, 36, 60]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Calculate HCF/GCD of array [24, 36, 60] = 12"
+			},
+			"response": []
+		},
+		{
+			"name": "POST - AI Query",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"AI\": \"What is the capital city of Maharashtra?\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "AI question using Google Gemini - expects single word answer"
+			},
+			"response": []
+		},
+		{
+			"name": "ERROR - Empty Body",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Test error handling - should return 400"
+			},
+			"response": []
+		},
+		{
+			"name": "ERROR - Multiple Keys",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fibonacci\": 7,\n    \"prime\": [2, 3, 5]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Test error handling - exactly one key required"
+			},
+			"response": []
+		},
+		{
+			"name": "ERROR - Invalid Key",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"invalid\": 123\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Test error handling - invalid key name"
+			},
+			"response": []
+		},
+		{
+			"name": "ERROR - Empty Array",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"prime\": []\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/bfhl",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"bfhl"
+					]
+				},
+				"description": "Test error handling - empty array validation"
+			},
+			"response": []
+		}
+	]
+}
